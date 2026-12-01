@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import logoDark from '../../assets/images/logo-dark.png';
+import logoLight from '../../assets/images/logo-light.png';
+
+interface Props {
+  tone?: "dark" | "light";
+}
+
+const { tone = "dark" } = Astro.props;
+const logoImage = tone === "light" ? logoLight : logoDark;
+---
+
+<a href="/" class="inline-flex min-w-0 items-center gap-2.5">
+  <Image src={logoImage} alt="Logo" class="w-auto h-10"/>
+</a>

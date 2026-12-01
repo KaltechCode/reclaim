@@ -1,0 +1,18 @@
+---
+import Button from "../components/ui/Button.astro";
+import Container from "../components/layout/Container.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" description="That page is not on Reclaim Your Health.">
+  <section class="bg-canvas py-20">
+    <Container>
+      <p class="text-eyebrow font-bold uppercase text-action">404</p>
+      <h1 class="text-section mt-3 font-extrabold text-navy-900">That page is not here.</h1>
+      <p class="mt-4 max-w-xl text-lg text-muted">The assessment and the 12-week mentorship are still on the homepage.</p>
+      <div class="mt-8">
+        <Button href="/">Back to the homepage</Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

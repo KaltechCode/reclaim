@@ -1,0 +1,30 @@
+---
+import { aboutBeliefs } from "../../../data/about";
+import Icon from "../../ui/Icon.astro";
+import Container from "../../layout/Container.astro";
+---
+
+<section class="bg-white py-12 lg:py-20" aria-labelledby="beliefs-title">
+  <Container class="py-16 lg:py-24 2xl:py-28 4K:py-32">
+    <p class="text-eyebrow font-bold uppercase text-action">{aboutBeliefs.eyebrow}</p>
+    <h2
+      id="beliefs-title"
+      class="text-section mt-3 max-w-[12em] font-extrabold text-navy-900 sm:max-w-[16em]"
+    >
+      {aboutBeliefs.title}
+    </h2>
+    <ul class="mt-8 grid gap-4 md:grid-cols-3 lg:mt-10 lg:gap-5">
+      {
+        aboutBeliefs.items.map((item) => (
+          <li class="rounded-card bg-canvas p-5 sm:p-6 lg:aspect-[3/2] xl:aspect-[4/3]">
+            <span class="grid size-11 place-items-center rounded-2xl bg-white text-navy-800 shadow-card">
+              <Icon name={item.icon} size={20} />
+            </span>
+            <h3 class="mt-5 text-lg font-extrabold tracking-tight text-navy-900">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>

@@ -1,0 +1,21 @@
+---
+import AboutBeliefs from "../components/sections/about/AboutBeliefs.astro";
+import AboutChannels from "../components/sections/about/AboutChannels.astro";
+import AboutClose from "../components/sections/about/AboutClose.astro";
+import AboutHero from "../components/sections/about/AboutHero.astro";
+import AboutPhysician from "../components/sections/about/AboutPhysician.astro";
+import AboutStory from "../components/sections/about/AboutStory.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const description =
+  "Reclaim helps people understand their metabolism. Meet Dr. Dieter Wefuan, the physician behind the Metabolic Reset.";
+---
+
+<BaseLayout title="About" description={description}>
+  <AboutHero />
+  <AboutBeliefs />
+  <AboutStory />
+  <AboutPhysician />
+  <AboutChannels />
+  <AboutClose />
+</BaseLayout>

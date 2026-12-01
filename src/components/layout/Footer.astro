@@ -1,0 +1,39 @@
+---
+import { footerBlurb } from "../../data/homepage";
+import { footerColumns } from "../../config/site";
+import Logo from "../ui/Logo.astro";
+import Container from "./Container.astro";
+---
+
+<footer class="band-dark overflow-hidden bg-navy-950 text-white">
+  <Container class="pt-18 lg:pt-24">
+    <div class="grid gap-10 md:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
+      <div>
+        <Logo tone="light" />
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/70">{footerBlurb}</p>
+      </div>
+      {
+        footerColumns.map((column) => (
+          <nav aria-label={column.title}>
+            <p class="text-sm font-semibold text-white">{column.title}</p>
+            <ul class="mt-4 space-y-2.5">
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href} class="text-sm text-white/70 transition-colors hover:text-white">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+  </Container>
+  <p
+    aria-hidden="true"
+    class="my-12 select-none whitespace-nowrap text-center font-extrabold leading-[0.8] tracking-[-0.045em] text-white/10 text-[clamp(2.4rem,1.4vw,3.25rem)]"
+  >
+    Reclaim your health
+  </p>
+</footer>

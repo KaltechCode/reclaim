@@ -1,0 +1,52 @@
+---
+import { aboutChannels } from "../../../data/about";
+import Container from "../../layout/Container.astro";
+---
+
+<section class="bg-canvas py-16 lg:py-24" aria-labelledby="channels-title">
+  <Container class="lg:px-10 lg:py-16 2xl:px-20 4K:py-24">
+    <p class="text-eyebrow font-bold uppercase text-action">{aboutChannels.eyebrow}</p>
+    <h2 id="channels-title" class="text-section mt-3 max-w-[14em] font-extrabold text-navy-900 sm:max-w-[18em]">
+      {aboutChannels.title}
+    </h2>
+    <p class="mt-4 text-base text-muted">{aboutChannels.body}</p>
+    <ul class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
+      {
+        aboutChannels.items.map((item) => {
+          const mark = (
+            <>
+              <span
+                class:list={[
+                  "grid size-16 place-items-center rounded-full text-lg font-extrabold text-navy-900 sm:size-[4.5rem]",
+                  item.circleClass,
+                ]}
+              >
+                {item.initials}
+              </span>
+              <p class="mt-4 text-[15px] font-extrabold text-navy-900">{item.name}</p>
+              <p class="mt-1 text-xs break-words text-faint sm:text-sm">{item.detail}</p>
+            </>
+          );
+          return (
+            <li>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  class="flex h-full flex-col items-center rounded-card bg-white px-4 py-7 text-center shadow-card transition-transform hover:-translate-y-0.5 focus-visible:outline-offset-4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {mark}
+                </a>
+              ) : (
+                <article class="flex h-full flex-col items-center rounded-card bg-white px-4 py-7 text-center shadow-card">
+                  {mark}
+                </article>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </Container>
+</section>

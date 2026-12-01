@@ -1,0 +1,41 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  tone?: "dark" | "light";
+  as?: "h1" | "h2";
+  class?: string;
+}
+
+const { eyebrow, title, description, tone = "dark", as: Tag = "h2", class: className } = Astro.props;
+---
+
+<div class={className}>
+  {
+    eyebrow && (
+      <p class="text-eyebrow font-bold uppercase text-action">{eyebrow}</p>
+    )
+  }
+  <Tag
+    class:list={[
+      "text-section font-extrabold text-balance",
+      eyebrow ? "mt-3" : "",
+      tone === "light" ? "text-white" : "text-navy-900",
+    ]}
+  >
+    {title}
+  </Tag>
+  {
+    description && (
+      <p
+        class:list={[
+          "mt-4 max-w-2xl text-base leading-relaxed sm:text-[17px]",
+          tone === "light" ? "text-white/75" : "text-muted",
+        ]}
+      >
+        {description}
+      </p>
+    )
+  }
+</div>

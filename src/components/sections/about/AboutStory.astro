@@ -1,0 +1,29 @@
+---
+import { aboutStory } from "../../../data/about";
+import Container from "../../layout/Container.astro";
+import imageUrL from "../../../assets/images/about/happy-couple.jpg";
+import { Image } from "astro:assets";
+---
+
+<section class="bg-canvas py-16 lg:py-24" aria-labelledby="story-title">
+  <Container class="py-16 lg:py-24 2xl:py-28 4K:py-32">
+    <div class="grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+      <Image
+        src={imageUrL}
+        alt={aboutStory.imageAlt}
+        width="960"
+        height="840"
+        class="aspect-[5/4] w-full rounded-card object-cover shadow-card"
+      />
+      <div>
+        <p class="text-eyebrow font-bold uppercase text-action">{aboutStory.eyebrow}</p>
+        <h2 id="story-title" class="text-section mt-3 max-w-[12em] font-extrabold text-navy-900">
+          {aboutStory.title}
+        </h2>
+        <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-muted sm:text-base">
+          {aboutStory.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

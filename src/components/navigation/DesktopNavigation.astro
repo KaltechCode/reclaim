@@ -1,0 +1,35 @@
+---
+import { primaryNav } from "../../config/site";
+
+interface Props {
+  pathname: string;
+}
+
+const { pathname } = Astro.props;
+
+function isCurrent(href: string): boolean {
+  if (href.startsWith("/#")) return false;
+  return pathname === href;
+}
+---
+
+<nav class="hidden lg:block" aria-label="Primary">
+  <ul class="flex items-center justify-center gap-7 lg:gap-4 xl:gap-10 2xl:gap-10 4K:gap-8">
+    {
+      primaryNav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isCurrent(item.href) ? "page" : undefined}
+            class:list={[
+              "text-list font-medium transition-colors hover:text-action",
+              isCurrent(item.href) ? "text-action" : "text-navy-900",
+            ]}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

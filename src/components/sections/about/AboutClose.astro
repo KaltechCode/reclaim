@@ -1,0 +1,39 @@
+---
+import { assessmentPath } from "../../../config/site";
+import { aboutClose, aboutPractice } from "../../../data/about";
+import Button from "../../ui/Button.astro";
+import Icon from "../../ui/Icon.astro";
+import Container from "../../layout/Container.astro";
+---
+
+<section class="bg-cream py-16 lg:py-20" aria-labelledby="practice-title">
+  <Container class="lg:px-10 lg:py-16 2xl:px-20 4K:py-24">
+    <p class="text-eyebrow font-bold uppercase text-action">{aboutPractice.eyebrow}</p>
+    <h2 id="practice-title" class="text-section mt-3 max-w-[16em] font-extrabold text-navy-900">
+      {aboutPractice.title}
+    </h2>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      {
+        aboutPractice.items.map((item) => (
+          <li class="rounded-card bg-white p-5 shadow-card sm:p-6">
+            <Icon name={item.icon} size={22} class="text-action" />
+            <h3 class="mt-4 text-[15px] font-extrabold tracking-tight text-navy-900">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<section class="bg-canvas py-14 lg:py-16" aria-labelledby="about-close-title">
+  <Container class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+    <h2 id="about-close-title" class="max-w-[12em] text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-navy-900">
+      {aboutClose.title}
+    </h2>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <Button href={assessmentPath}>{aboutClose.primaryCta}</Button>
+      <Button href="/contact" variant="secondary">{aboutClose.secondaryCta}</Button>
+    </div>
+  </Container>
+</section>

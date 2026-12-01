@@ -1,0 +1,25 @@
+---
+import ContentPage from "../components/pages/ContentPage.astro";
+import Button from "../components/ui/Button.astro";
+import { consultationPath } from "../config/site";
+---
+
+<ContentPage
+  title="Our physician"
+  description="Dr. Dieter is a dual board-certified MD. Reclaim coaching is physician-reviewed."
+  eyebrow="Our physician"
+  heading="Dr. Dieter"
+  lede="Dr. Dieter leads the 12-week mentorship and reviews the program. Cohorts stay at 12 so the weekly group can stay specific."
+>
+  <p>
+    Reclaim is physician-led metabolic health. That means a doctor is in the design of the work, and you can book a
+    clinician when you need one. It does not mean an online quiz is a medical evaluation.
+  </p>
+  <p>
+    Any diagnosis comes from a clinician who has examined you and reviewed your labs. Do not stop or change a medicine
+    because of something you read here.
+  </p>
+  <p>
+    <Button href={consultationPath} icon="message-circle" iconPosition="start">Book a Fit Consultation</Button>
+  </p>
+</ContentPage>

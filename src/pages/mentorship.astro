@@ -1,0 +1,38 @@
+---
+import ContentPage from "../components/pages/ContentPage.astro";
+import Button from "../components/ui/Button.astro";
+import { mentorship, phases } from "../data/homepage";
+import { assessmentPath, consultationPath } from "../config/site";
+---
+
+<ContentPage
+  title="Mentorship"
+  description="Twelve weeks with Dr. Dieter and a cohort of 12. The Complete Metabolic Course is included."
+  eyebrow={mentorship.eyebrow}
+  heading={mentorship.title}
+  lede={mentorship.body}
+>
+  <ul>
+    {mentorship.points.map((point) => <li>{point}</li>)}
+  </ul>
+  <p>
+    <strong>{mentorship.price}.</strong> {mentorship.cohortDate}. {mentorship.cohortMeta}.
+  </p>
+  <h2>The twelve weeks</h2>
+  {
+    phases.map((phase) => (
+      <p>
+        <strong>
+          {phase.weeks} · {phase.title}.
+        </strong>{" "}
+        {phase.body}
+      </p>
+    ))
+  }
+  <p>
+    <Button href={assessmentPath}>Take the free assessment</Button>
+  </p>
+  <p>
+    <a href={consultationPath}>Book a 30-minute Fit Consultation</a>. The $149 is credited if you enroll within 7 days.
+  </p>
+</ContentPage>

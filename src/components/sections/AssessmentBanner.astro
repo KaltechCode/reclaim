@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import kitchen from "../../assets/images/homepage/reclaim-3.jpg";
+import { assessmentPath } from "../../config/site";
+import { assessmentBanner } from "../../data/homepage";
+import Button from "../ui/Button.astro";
+import Container from "../layout/Container.astro";
+---
+
+<section class="bg-canvas pb-16 lg:pb-20" aria-labelledby="assessment-banner-title">
+  <Container class="">
+    <div class="grid overflow-hidden rounded-panel bg-navy-900 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] landscape:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] min-h-[60vh] landscape:min:min-h-[60vh] landscape:h-[80vh] lg:min-h-auto lg:max-h-[500px]">
+      <div class="relative lg:min-h-[300px] h-[35vh] landscape:h-full">
+        <Image
+          src={kitchen}
+          alt="A couple smiling together while preparing vegetables in a navy kitchen."
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 42vw, 100vw"
+          class="absolute inset-0 h-full w-full object-cover object-[center_30%]"
+        />
+      </div>
+      <div class="band-dark flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-10 lg:px-12">
+        <h2 id="assessment-banner-title" class="tracking-tight text-white banner-title">
+          {assessmentBanner.title}
+        </h2>
+        <p class="mt-3 max-w-xl text-base leading-relaxed text-white/75">{assessmentBanner.body}</p>
+        <div class="mt-6">
+          <Button href={assessmentPath}>{assessmentBanner.cta}</Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

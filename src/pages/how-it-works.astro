@@ -1,0 +1,40 @@
+---
+import ContentPage from "../components/pages/ContentPage.astro";
+import Button from "../components/ui/Button.astro";
+import { offerSteps } from "../data/homepage";
+import { assessmentPath } from "../config/site";
+---
+
+<ContentPage
+  title="How it works"
+  description="A free 2-minute assessment, a 12-week mentorship, and courses you can take at your own pace."
+  eyebrow="How it works"
+  heading="Three steps. No new diet to white-knuckle."
+  lede="Reclaim starts by naming the drivers holding your weight in place, then helps you change them with a doctor, a small group, and lessons that fit real life."
+>
+  <ol>
+    {
+      offerSteps.map((step) => (
+        <li>
+          <strong>
+            {step.number}. {step.title}.
+          </strong>{" "}
+          {step.body}.
+        </li>
+      ))
+    }
+  </ol>
+  <h2>What the assessment covers</h2>
+  <p>
+    Twelve short questions about your goals, eating, sleep, and history. You get a free Metabolic-Weight Profile
+    in plain language. It is an educational profile, not a diagnosis.
+  </p>
+  <h2>What happens after</h2>
+  <p>
+    You can keep learning in the Complete Metabolic Course, join a cohort of 12 for weekly coaching with Dr. Dieter,
+    or book a Fit Consultation when you want a clinician in the conversation.
+  </p>
+  <p>
+    <Button href={assessmentPath}>Take the free 2-min assessment</Button>
+  </p>
+</ContentPage>

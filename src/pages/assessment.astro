@@ -1,0 +1,21 @@
+---
+import AssessmentForm from "../components/assessment/AssessmentForm.astro";
+import Container from "../components/layout/Container.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { assessmentBanner } from "../data/homepage";
+---
+
+<BaseLayout title="Free assessment" description={assessmentBanner.body}>
+  <section class="bg-canvas py-12 lg:py-16">
+    <Container>
+      <div class="mx-auto max-w-3xl">
+      <p class="text-eyebrow font-bold uppercase text-action">Free assessment</p>
+      <h1 class="text-section mt-3 font-extrabold text-navy-900">{assessmentBanner.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{assessmentBanner.body}</p>
+      <div class="mt-8">
+        <AssessmentForm />
+      </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

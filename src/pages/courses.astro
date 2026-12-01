@@ -1,0 +1,28 @@
+---
+import ContentPage from "../components/pages/ContentPage.astro";
+import Button from "../components/ui/Button.astro";
+import { mentorshipPath } from "../config/site";
+---
+
+<ContentPage
+  title="Courses"
+  description="The Complete Metabolic Course is 55 lessons, included with the 12-week mentorship, and paced for real life."
+  eyebrow="Courses"
+  heading="Learn at your pace."
+  lede="The Complete Metabolic Course is 55 lessons. It is included with the 12-week mentorship, and you can move through it one idea at a time."
+>
+  <p>The lessons follow the same map as the mentorship, so the course and the cohort are talking about the same thing.</p>
+  <ul>
+    <li>The Metabolic Wheel, Bank, Engine, and your gut garden</li>
+    <li>Meal timing and building better food</li>
+    <li>Sleep and stress</li>
+    <li>EASING, stalls, and the 90-day Reclaim Roadmap</li>
+  </ul>
+  <p>
+    A full-color Participant Workbook comes with the mentorship. Consultations are separate: you book a doctor when you
+    need one, and nothing in the course requires a supplement purchase.
+  </p>
+  <p>
+    <Button href={mentorshipPath}>Explore the mentorship</Button>
+  </p>
+</ContentPage>

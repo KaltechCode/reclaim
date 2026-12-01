@@ -1,0 +1,79 @@
+---
+interface Props {
+  kind: "contact" | "consultation" | "sign-in";
+  submitLabel: string;
+}
+
+const { kind, submitLabel } = Astro.props;
+const fieldClass =
+  "h-12 w-full rounded-control border border-line bg-white px-3 text-navy-900 outline-none transition-colors focus:border-action";
+---
+
+<form class="grid gap-4" data-request-form data-kind={kind} novalidate>
+  {
+    kind !== "sign-in" && (
+      <label class="block">
+        <span class="mb-1.5 block text-sm font-semibold text-navy-900">Name</span>
+        <input class={fieldClass} name="name" type="text" autocomplete="name" required />
+        <span id="error-name" class="mt-1 block text-sm text-action-active" data-error-for="name" hidden />
+      </label>
+    )
+  }
+  <label class="block">
+    <span class="mb-1.5 block text-sm font-semibold text-navy-900">Email</span>
+    <input
+      class={fieldClass}
+      name="email"
+      type="email"
+      autocomplete={kind === "sign-in" ? "username" : "email"}
+      required
+    />
+    <span id="error-email" class="mt-1 block text-sm text-action-active" data-error-for="email" hidden />
+  </label>
+  {
+    kind === "sign-in" && (
+      <label class="block">
+        <span class="mb-1.5 block text-sm font-semibold text-navy-900">Password</span>
+        <input class={fieldClass} name="password" type="password" autocomplete="current-password" required minlength={8} />
+        <span id="error-password" class="mt-1 block text-sm text-action-active" data-error-for="password" hidden />
+      </label>
+    )
+  }
+  {
+    kind === "consultation" && (
+      <>
+        <label class="block">
+          <span class="mb-1.5 block text-sm font-semibold text-navy-900">Phone <span class="font-medium text-faint">(optional)</span></span>
+          <input class={fieldClass} name="phone" type="tel" autocomplete="tel" />
+          <span id="error-phone" class="mt-1 block text-sm text-action-active" data-error-for="phone" hidden />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-sm font-semibold text-navy-900">Preferred time</span>
+          <select class={fieldClass} name="timing" required>
+            <option value="">Choose a window</option>
+            <option>Weekday morning</option>
+            <option>Weekday afternoon</option>
+            <option>Weekday evening</option>
+          </select>
+          <span id="error-timing" class="mt-1 block text-sm text-action-active" data-error-for="timing" hidden />
+        </label>
+      </>
+    )
+  }
+  {
+    kind === "contact" && (
+      <label class="block">
+        <span class="mb-1.5 block text-sm font-semibold text-navy-900">Message</span>
+        <textarea class:list={[fieldClass, "h-32 py-3"]} name="message" required></textarea>
+        <span id="error-message" class="mt-1 block text-sm text-action-active" data-error-for="message" hidden />
+      </label>
+    )
+  }
+  <button class="btn btn-primary mt-2 w-full sm:w-auto" type="submit">{submitLabel}</button>
+  <p class="text-sm leading-relaxed text-navy-900" data-form-status role="status" hidden></p>
+</form>
+
+<script>
+  import { bindForms } from "../../scripts/forms";
+  bindForms();
+</script>

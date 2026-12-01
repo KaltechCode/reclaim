@@ -1,0 +1,55 @@
+---
+import { drivers, driversIntro } from "../../data/homepage";
+import type { DriverIconName } from "../../types";
+import Container from "../layout/Container.astro";
+import scaleIcon from "../../assets/icons/scale.svg?url";
+import overweightIcon from "../../assets/icons/Overweight.svg?url";
+import hotMealIcon from "../../assets/icons/Hot-meal.png?url";
+import thermometerIcon from "../../assets/icons/Thermometer.png?url";
+import bodyIcon from "../../assets/icons/Body.svg?url";
+import heartRateIcon from "../../assets/icons/Heart-rate.svg?url";
+
+const driverIcons: Record<DriverIconName, string> = {
+  scale: scaleIcon,
+  overweight: overweightIcon,
+  "Hot-meal": hotMealIcon,
+  Thermometer: thermometerIcon,
+  body: bodyIcon,
+  "Heart-rate": heartRateIcon,
+};
+---
+
+<section id="drivers" class="bg-canvas py-16 lg:py-24" aria-labelledby="drivers-title">
+  <Container class="py-10 md:py-16 lg:py-16 4k:py-24">
+    <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-10">
+      <div>
+        <p class="text-eyebrow font-bold uppercase text-action">{driversIntro.eyebrow}</p>
+        <h2 id="drivers-title" class="text-section mt-3 font-extrabold text-navy-900">
+          <span class="block sm:whitespace-nowrap">{driversIntro.titleLead}</span>
+          <span class="block">metabolism.</span>
+        </h2>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[17px]">{driversIntro.body}</p>
+      </div>
+      <aside class="rounded-card bg-peach p-5 sm:p-6 self-end">
+        <p class="font-bold text-action">{driversIntro.noteTitle}</p>
+        <p class="mt-2 text-sm leading-relaxed text-navy-900/80">{driversIntro.noteBody}</p>
+      </aside>
+    </div>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-2 xl:grid-cols-3 lg:gap-x-[2%] xl:gap-x-[3%]  2xl:gap-x-[5%] lg:gap-y-10 2xl:w-[90%] mx-auto">
+      {
+        drivers.map((driver) => (
+          <li class="flex h-full flex-col rounded-card border border-line bg-white p-10 gap-5 lg:p-10 shadow-card sm:p-6 lg:min-h-400px  xl:aspect-square 2xl:aspect-square">
+            <span class="grid size-20 place-items-center rounded-panel  bg-[#E34A16]/40">
+              <img src={driverIcons[driver.icon]} alt="" width="35" height="35" class="h-9 w-9" />
+            </span>
+            <h3 class="mt-4 box-category  font-bold tracking-tight text-navy-900">{driver.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{driver.body}</p>
+            <p class="mt-auto w-fit rounded-full bg-canvas px-3 py-1.5 text-xs leading-snug text-navy-900/80 sm:text-[13px]">
+              <span class="font-semibold">Signs:</span> {driver.signs}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>

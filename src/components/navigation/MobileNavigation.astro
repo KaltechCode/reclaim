@@ -1,0 +1,32 @@
+---
+import { assessmentPath, primaryNav } from "../../config/site";
+import Button from "../ui/Button.astro";
+---
+
+<div
+  id="mobile-navigation"
+  class="band-dark fixed inset-x-0 top-[72px] bottom-0 z-50 overflow-y-auto bg-canvas px-4 py-6 sm:px-6 lg:hidden"
+  data-menu-panel
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile navigation"
+>
+  <nav aria-label="Primary">
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        primaryNav.map((item) => (
+          <li>
+            <a href={item.href} class="flex min-h-16 items-center text-lg font-semibold text-navy-900">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="mt-10 grid gap-3">
+    <a href="/sign-in" class="btn btn-secondary w-full">Sign in</a>
+    <Button href={assessmentPath} icon="arrow-right" class="w-full">Take the free assessment</Button>
+  </div>
+</div>

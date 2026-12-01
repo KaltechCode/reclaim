@@ -1,0 +1,43 @@
+---
+import { assessmentPath } from "../../config/site";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+import Logo from "../ui/Logo.astro";
+import Container from "./Container.astro";
+import DesktopNavigation from "../navigation/DesktopNavigation.astro";
+import MobileNavigation from "../navigation/MobileNavigation.astro";
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="relative z-40 border-b border-transparent bg-canvas">
+  <Container class="grid h-[72px] grid-cols-[auto_1fr_auto] items-center gap-3">
+    <Logo />
+    <DesktopNavigation pathname={pathname} />
+    <div class="flex items-center justify-end gap-3 sm:gap-5">
+      <a href="/sign-in" class="hidden text-[15px] font-semibold text-navy-900 transition-colors hover:text-action md:inline">
+        Sign in
+      </a>
+      <Button href={assessmentPath} icon="arrow-right" class="hidden md:inline-flex">
+        Take the free assessment
+      </Button>
+      <button
+        type="button"
+        class="grid size-11 place-items-center rounded-control text-navy-900 lg:hidden"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+      >
+        <span class="sr-only" data-menu-label>Open menu</span>
+        <Icon name="menu" size={22} class="icon-open" />
+        <Icon name="x" size={22} class="icon-close" />
+      </button>
+    </div>
+  </Container>
+  <MobileNavigation />
+</header>
+
+<script>
+  import { initMobileMenu } from "../../scripts/menu";
+  initMobileMenu();
+</script>

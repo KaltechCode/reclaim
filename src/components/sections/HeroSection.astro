@@ -1,0 +1,73 @@
+---
+import { Image } from "astro:assets";
+import heroImage from "../../assets/images/hero.jpg";
+import { assessmentPath, howItWorksPath } from "../../config/site";
+import { hero, offerSteps } from "../../data/homepage";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+import Container from "../layout/Container.astro";
+---
+
+<section class="relative isolate overflow-hidden bg-navy-950" aria-labelledby="hero-title">
+  <Image
+    src={heroImage}
+    alt="Four women laughing together outdoors with yoga mats, in front of pink flowering bushes."
+    widths={[640, 960, 1280, 1600]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_center] sm:object-center"
+  />
+  <div class="hero-overlay absolute inset-0 -z-10"></div>
+  <Container class="flex min-h-[640px]  items-center py-14 sm:min-h-[680px] xl:min-h-[750px] lg:h-[calc(100vh-72px)] lg:max-h-[900px] xl:max-h-[1000px] 4K:max-h-[1200px] lg:py-16">
+    <div class="grid w-full items-end gap-8 lg:grid-cols-[minmax(0,640px)_320px] lg:gap-10 lg:relative">
+      <div>
+        <p class="inline-flex rounded-full bg-navy-950/55 px-3 py-1.5 text-sm text-white ring-1 ring-white/20">
+          {hero.eyebrow}
+        </p>
+        <h1 id="hero-title" class="mt-5 max-w-[90%] font-extrabold text-white sm:max-w-none text-hero leading-[1.3]">
+          {hero.titleLead} {hero.titleRest}
+        </h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-[17px]">
+          {hero.body}
+        </p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button href={assessmentPath}>{hero.primaryCta}</Button>
+          <Button href={howItWorksPath} variant="secondary">{hero.secondaryCta}</Button>
+        </div>
+        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/90">
+          {
+            hero.trust.map((item) => (
+              <li class="inline-flex items-center gap-2">
+                <Icon name={item.icon} size={16} />
+                {item.label}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+
+      <aside class="rounded-card bg-white p-5 shadow-float sm:p-6 xl:absolute xl:right-0 xl:-bottom-10" aria-labelledby="what-reclaim-is ">
+        <p id="what-reclaim-is" class="text-[0.7rem] font-bold tracking-[0.16em] text-action uppercase">
+          What Reclaim is
+        </p>
+        <ol class="mt-4 space-y-4">
+          {
+            offerSteps.map((step) => (
+              <li class="flex gap-3">
+                <span class="grid size-7 shrink-0 place-items-center rounded-full bg-action text-sm font-bold text-white">
+                  {step.number}
+                </span>
+                <span>
+                  <span class="block text-[15px] font-bold text-navy-900">{step.title}</span>
+                  <span class="mt-0.5 block text-sm leading-snug text-muted">{step.body}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </div>
+  </Container>
+</section>

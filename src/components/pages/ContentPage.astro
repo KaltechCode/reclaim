@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Container from "../layout/Container.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  lede: string;
+}
+
+const { title, description, eyebrow, heading, lede } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="border-b border-line bg-white">
+    <Container class="py-14 lg:py-20">
+      <p class="text-eyebrow font-bold uppercase text-action">{eyebrow}</p>
+      <h1 class="text-section mt-3 max-w-3xl font-extrabold text-navy-900">{heading}</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{lede}</p>
+    </Container>
+  </section>
+  <section class="bg-canvas">
+    <Container class="py-12 lg:py-16">
+      <div class="prose-reclaim">
+        <slot />
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

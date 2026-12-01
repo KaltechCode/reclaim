@@ -1,0 +1,54 @@
+---
+import { assessmentPath } from "../../../config/site";
+import { aboutHero } from "../../../data/about";
+import Button from "../../ui/Button.astro";
+import Container from "../../layout/Container.astro";
+import doctorImage from "../../../assets/images/about/doctor.png";
+import overLayImage from "../../../assets/images/about/happy-family.jpg"
+import { Image } from "astro:assets";
+---
+
+<section class="bg-canvas pt-10 pb-8 sm:pt-14 lg:pt-16 lg:pb-14" aria-labelledby="about-title">
+  <Container>
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.95fr)]  min-h-[640px] lg:gap-14">
+      <div>
+        <p class="text-eyebrow font-medium mb-5 uppercase text-action">{aboutHero.eyebrow}</p>
+        <h1
+          id="about-title"
+          class="mt-4 text-hero lg:w-[85%] 2xl:w-[90%] leading-[0.98] font-extrabold tracking-[-0.035em] text-navy-900"
+        >
+          {aboutHero.title}
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">{aboutHero.body}</p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <Button href={assessmentPath}>{aboutHero.primaryCta}</Button>
+          <Button href="#physician" variant="secondary">{aboutHero.secondaryCta}</Button>
+        </div>
+      </div>
+
+
+      <div class="relative mx-auto w-full h-max-content max-w-md lg:mx-0 lg:max-w-none border-panel hidden lg:inline-block">
+        <div class="overflow-hidden rounded-[1.75rem] shadow-card h-full bg-[#d57c51] ">
+          <Image
+            src={doctorImage}
+            alt={aboutHero.portraitAlt}
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <aside class="absolute  lg:top-10 lg:right-7  max-w-[15rem] rounded-2xl bg-white px-3.5 py-2.5 shadow-float sm:top-5 sm:right-5">
+          <p class="text-sm font-extrabold tracking-tight text-navy-900">{aboutHero.name}</p>
+          <p class="text-xs text-muted">{aboutHero.role}</p>
+        </aside>
+      <div class="border-8 border-white absolute rounded-panel bottom-0 -left-30  z-70">
+        <div class="overflow-hidden">
+          <Image
+            src={overLayImage}
+            alt={aboutHero.portraitAlt}
+            class="w-[280px] h-full object-cover aspect-video"
+          />
+        </div>
+      </div>
+      </div>
+    </div>
+  </Container>
+</section>
