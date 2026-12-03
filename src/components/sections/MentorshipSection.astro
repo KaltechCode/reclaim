@@ -8,6 +8,7 @@ import Icon from "../ui/Icon.astro";
 import Container from "../layout/Container.astro";
 ---
 
+<div class="pt-20 pb-4 lg:pt-20 lg:pb-8  4k:pt-24 4k:pb-8">
 <section id="mentorship" class="band-dark bg-navy-900 py-16 text-white lg:py-20" aria-labelledby="mentorship-title">
   <Container>
     <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
@@ -16,7 +17,7 @@ import Container from "../layout/Container.astro";
         <h2 id="mentorship-title" class="mt-3 text-[clamp(2.05rem,2.9vw,2.75rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-white">
           {mentorship.title}
         </h2>
-        <p class="mt-4 max-w-xl text-base leading-relaxed text-white/75 sm:text-[17px]">{mentorship.body}</p>
+        <p class="mt-4 max-w-xl parah-text leading-relaxed text-white/75 ">{mentorship.body}</p>
         <ul class="mt-6 lg:mt-8 space-y-5 ">
           {
             mentorship.points.map((point) => (
@@ -29,7 +30,7 @@ import Container from "../layout/Container.astro";
         </ul>
         <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <Button href={mentorshipPath}>{mentorship.cta}</Button>
-          <p class="text-lg font-semibold text-white">{mentorship.price}</p>
+          <p class="parah-text font-semibold text-white">{mentorship.price}</p>
         </div>
       </div>
       <div class="relative">
@@ -43,9 +44,9 @@ import Container from "../layout/Container.astro";
           />
         </div>
         <aside class="absolute bottom-4 left-4 w-[min(100%-2rem,330px)] rounded-2xl bg-white p-4 text-navy-900 shadow-float sm:bottom-5 sm:left-5 sm:p-5">
-          <p class="text-[0.68rem] font-bold tracking-[0.16em] text-action uppercase">{mentorship.cohortLabel}</p>
+          <p class="parah-big-text tracking-[0.16em] text-action uppercase">{mentorship.cohortLabel}</p>
           <p class="mt-1 text-lg font-extrabold tracking-tight">{mentorship.cohortDate}</p>
-          <p class="mt-1 text-sm text-muted">{mentorship.cohortMeta}</p>
+          <p class="mt-1 text-list text-muted">{mentorship.cohortMeta}</p>
         </aside>
       </div>
     </div>
@@ -53,12 +54,13 @@ import Container from "../layout/Container.astro";
       {
         phases.map((phase) => (
           <li class="rounded-card bg-navy-800 p-5 sm:p-6 xl:aspect-[8/3]">
-            <p class="text-xs font-bold tracking-[0.12em] text-action uppercase">{phase.weeks}</p>
-            <h3 class="mt-2 text-2xl font-extrabold tracking-tight">{phase.title}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-white/70">{phase.body}</p>
+            <p class="parah-big-text tracking-[0.12em] text-action uppercase">{phase.weeks}</p>
+            <h3 class="mt-2 parah-bold-text font- tracking-tight">{phase.title}</h3>
+            <p class="mt-3 parah-text leading-relaxed text-white/70">{phase.body}</p>
           </li>
         ))
       }
     </ol>
   </Container>
 </section>
+</div>

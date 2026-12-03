@@ -13,15 +13,15 @@ const { titleAs = "h2" } = Astro.props;
 const Title = titleAs;
 ---
 
-<section id="faq" class="bg-canvas py-8 lg:py-12" aria-labelledby="faq-title">
-  <Container class="lg:py-16 4k:py-24">
+<section id="faq" class="bg-canvas" aria-labelledby="faq-title">
+  <Container class="pt-20 pb-4 lg:pt-20 lg:pb-8  4k:pt-24 4k:pb-8">
     <div class="rounded-panel bg-gray-100 px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14 2xl:py-16 4k:py-28">
       <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12">
         <div>
           <Title id="faq-title" class="text-section font-extrabold text-navy-900">
             {faqIntro.titleLead}<br />{faqIntro.titleRest}
           </Title>
-          <p class="mt-4 max-w-sm text-base leading-relaxed text-navy-900/80">{faqIntro.body}</p>
+          <p class="mt-4 max-w-lg parah-text leading-relaxed text-navy-900/80">{faqIntro.body}</p>
           <div class="mt-6">
             <Button href={consultationPath} icon="message-circle" iconPosition="start">{faqIntro.cta}</Button>
           </div>
@@ -30,7 +30,7 @@ const Title = titleAs;
           {
             faqs.map((item) => (
               <details class="faq-drawer group rounded-panel bg-white px-5 md:py-5 shadow-card" name="reclaim-faq" open={item.open}>
-                <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3 text-left text-base font-semibold text-navy-900">
+                <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3 text-left parah-bold-text font-semibold text-navy-900">
                   {item.question}
                   <Icon
                     name="chevron-down"
@@ -38,7 +38,7 @@ const Title = titleAs;
                     class="shrink-0 text-navy-900/70 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-open:rotate-180"
                   />
                 </summary>
-                <p class="pb-5 text-sm leading-relaxed text-muted">{item.answer}</p>
+                <p class="pb-5 parah-text leading-relaxed text-muted">{item.answer}</p>
               </details>
             ))
           }

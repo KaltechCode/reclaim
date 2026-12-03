@@ -8,18 +8,18 @@ import overLayImage from "../../../assets/images/about/happy-family.jpg"
 import { Image } from "astro:assets";
 ---
 
-<section class="bg-canvas pt-10 pb-8 sm:pt-14 lg:pt-16 lg:pb-14" aria-labelledby="about-title">
+<section class="bg-canvas pt-24 pb-4 lg:pt-28 lg:pb-8 2xl:pt-28 2xl:pb-8 4k:pt-32 4k:pb-8" aria-labelledby="about-title">
   <Container>
     <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.95fr)]  min-h-[640px] lg:gap-14">
       <div>
-        <p class="text-eyebrow font-medium mb-5 uppercase text-action">{aboutHero.eyebrow}</p>
+        <p class="section-eyebrow font-medium mb-5 uppercase text-action">{aboutHero.eyebrow}</p>
         <h1
           id="about-title"
-          class="mt-4 text-hero lg:w-[85%] 2xl:w-[90%] leading-[0.98] font-extrabold tracking-[-0.035em] text-navy-900"
+          class="mt-4 hero-text lg:w-[85%] 2xl:w-[90%] leading-[0.98] font-extrabold tracking-[-0.035em] text-navy-900"
         >
           {aboutHero.title}
         </h1>
-        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">{aboutHero.body}</p>
+        <p class="mt-6 max-w-xl parah-text leading-relaxed text-muted">{aboutHero.body}</p>
         <div class="mt-7 flex flex-col gap-3 sm:flex-row">
           <Button href={assessmentPath}>{aboutHero.primaryCta}</Button>
           <Button href="#physician" variant="secondary">{aboutHero.secondaryCta}</Button>

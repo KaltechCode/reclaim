@@ -2,7 +2,7 @@ import type { Driver, FaqItem, OfferStep, ProgramPhase, Story } from "../types";
 
 export const hero = {
   eyebrow: "Physician-led metabolic health",
-  titleLead: "Feel lighter.",
+  titleLead: "Feel lighter,",
   titleRest: "Live fuller.",
   body: "Reclaim finds what is really holding your weight in place, from blood sugar to sleep and stress, then helps you change it with a doctor, a small group and lessons that fit real life.",
   primaryCta: "Take the free 2-min assessment",

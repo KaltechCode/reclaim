@@ -19,33 +19,33 @@ const driverIcons: Record<DriverIconName, string> = {
 };
 ---
 
-<section id="drivers" class="bg-canvas py-16 lg:py-24" aria-labelledby="drivers-title">
-  <Container class="py-10 md:py-16 lg:py-16 4k:py-24">
+<section id="drivers" class="bg-canvas pt-24 pb-4 lg:pt-28 lg:pb-8 2xl:pt-28 2xl:pb-8 4k:pt-32 4k:pb-8" aria-labelledby="drivers-title">
+  <Container class="">
     <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-10">
       <div>
-        <p class="text-eyebrow font-bold uppercase text-action">{driversIntro.eyebrow}</p>
+        <p class="section-eyebrow font-bold uppercase text-action">{driversIntro.eyebrow}</p>
         <h2 id="drivers-title" class="text-section mt-3 font-extrabold text-navy-900">
           <span class="block sm:whitespace-nowrap">{driversIntro.titleLead}</span>
           <span class="block">metabolism.</span>
         </h2>
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[17px]">{driversIntro.body}</p>
+        <p class="mt-4 max-w-2xl parah-text text-muted ">{driversIntro.body}</p>
       </div>
       <aside class="rounded-card bg-peach p-5 sm:p-6 self-end">
-        <p class="font-bold text-action">{driversIntro.noteTitle}</p>
-        <p class="mt-2 text-sm leading-relaxed text-navy-900/80">{driversIntro.noteBody}</p>
+        <p class=" text-action parah-big-text">{driversIntro.noteTitle}</p>
+        <p class="mt-2 parah-text leading-relaxed text-navy-900/80">{driversIntro.noteBody}</p>
       </aside>
     </div>
-    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-2 xl:grid-cols-3 lg:gap-x-[2%] xl:gap-x-[3%]  2xl:gap-x-[5%] lg:gap-y-10 2xl:w-[90%] mx-auto">
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-2 xl:grid-cols-3 lg:gap-x-[2%] xl:gap-x-[3%]  2xl:gap-x-[5%]  4k:gap-x-[7%] 4k:gap-y-20 lg:gap-y-10 mx-auto">
       {
         drivers.map((driver) => (
-          <li class="flex h-full flex-col rounded-card border border-line bg-white p-10 gap-5 lg:p-10 shadow-card sm:p-6 lg:min-h-400px  xl:aspect-square 2xl:aspect-square">
+          <li class="flex h-full flex-col rounded-card border border-line bg-white p-7 gap-5 lg:p-10 xl:p-5 shadow-card sm:p-6 2xl:p-10 4k:p-[10%] xl:aspect-square 2xl:aspect-square 4k:aspect-auto">
             <span class="grid size-20 place-items-center rounded-panel  bg-[#E34A16]/40">
               <img src={driverIcons[driver.icon]} alt="" width="35" height="35" class="h-9 w-9" />
             </span>
             <h3 class="mt-4 box-category  font-bold tracking-tight text-navy-900">{driver.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">{driver.body}</p>
-            <p class="mt-auto w-fit rounded-full bg-canvas px-3 py-1.5 text-xs leading-snug text-navy-900/80 sm:text-[13px]">
-              <span class="font-semibold">Signs:</span> {driver.signs}
+            <p class="mt-2 parah-text leading-relaxed text-muted">{driver.body}</p>
+            <p class="mt-auto w-fit rounded-md bg-canvas px-3 py-1.5 text-xs leading-snug text-navy-900/80 sm:text-[13px]">
+              <span class="parah-bold-text">Signs:</span> <span class="section-eyebrow">{driver.signs}</span>
             </p>
           </li>
         ))

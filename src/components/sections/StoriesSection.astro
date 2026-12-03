@@ -10,21 +10,21 @@ import Container from "../layout/Container.astro";
 const images = { kim, monica, markus };
 ---
 
-<section id="stories" class="bg-canvas py-16 lg:py-24" aria-labelledby="stories-title">
-  <Container class="lg:py-16 4k:py-24">
+<section id="stories" class="bg-canvas " aria-labelledby="stories-title">
+  <Container class="pt-20 pb-4 lg:pt-20 lg:pb-8  4k:pt-24 4k:pb-8">
     <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
       <div>
-        <p class="text-eyebrow font-bold uppercase text-action">{storiesIntro.eyebrow}</p>
+        <p class="section-eyebrow uppercase text-action">{storiesIntro.eyebrow}</p>
         <h2 id="stories-title" class="text-section mt-3 font-extrabold text-navy-900">{storiesIntro.title}</h2>
       </div>
-      <p class="flex items-center gap-3 text-sm text-muted max-w-[400px] lg:justify-end">
+      <p class="flex items-center gap-3 parah-text text-muted max-w-[400px] lg:justify-end">
         <span class="inline-flex shrink-0 gap-0.5 text-action" aria-hidden="true">
           {Array.from({ length: 4 }).map(() => <Icon name="star" size={16} filled />)}
         </span>
         <span>{storiesIntro.disclaimer}</span>
       </p>
     </div>
-    <ul class="mt-8 grid gap-5 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 md:gap-10 2xl:gap-5 4k:gap-10 4k:w-[90%] 2xl:w-[95%]  mx-auto 2xl:mt-16 4k:mt-20">
+    <ul class="mt-8 grid gap-5 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 md:gap-10 2xl:gap-10 4k:gap-10 mx-auto 2xl:mt-16 4k:mt-20">
       {
         stories.map((story) => (
           <li class="overflow-hidden rounded-card border border-line bg-white shadow-card xl:aspect-[8/9] 2xl:aspect-square 4k:aspect-[13/12]">
@@ -36,15 +36,15 @@ const images = { kim, monica, markus };
               class="aspect-[16/10] w-full object-cover "
             />
             <figure class="p-5">
-              <blockquote class="text-list font-medium leading-snug text-navy-900">
+              <blockquote class="parah-text leading-snug text-navy-900">
                 <p>“{story.quote}”</p>
               </blockquote>
               <figcaption class="mt-4">
-                <p class="text-list font-bold text-navy-900">
+                <p class="parah-bold-text text-navy-900">
                   {story.name}
                   {story.place ? ` · ${story.place}` : ""}
                 </p>
-                <p class="mt-0.5 text-sm text-faint">{story.role}</p>
+                <p class="mt-0.5 section-eyebrow text-faint">{story.role}</p>
               </figcaption>
             </figure>
           </li>

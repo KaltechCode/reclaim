@@ -13,7 +13,7 @@ interface Props {
 const { href, variant = "primary", icon, iconPosition = "end", class: className } = Astro.props;
 ---
 
-<a href={href} class:list={["btn", variant === "primary" ? "btn-primary" : "btn-secondary", className]}>
+<a href={href} class:list={["btn btn-font", variant === "primary" ? "btn-primary" : "btn-secondary", className]}>
   {icon && iconPosition === "start" && <Icon name={icon} size={18} strokeWidth={2.25} />}
   <slot />
   {icon && iconPosition === "end" && <Icon name={icon} size={18} strokeWidth={2.25} />}

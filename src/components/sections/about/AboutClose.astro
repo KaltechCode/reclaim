@@ -6,8 +6,9 @@ import Icon from "../../ui/Icon.astro";
 import Container from "../../layout/Container.astro";
 ---
 
-<section class="bg-cream py-16 lg:py-20" aria-labelledby="practice-title">
-  <Container class="lg:px-10 lg:py-16 2xl:px-20 4K:py-24">
+<div class="pt-20 pb-4 lg:pt-20 lg:pb-8 4k:pt-24 4k:pb-8 bg-white">
+<section class="bg-cream py-16 lg:py-18" aria-labelledby="practice-title">
+  <Container class="">
     <p class="text-eyebrow font-bold uppercase text-action">{aboutPractice.eyebrow}</p>
     <h2 id="practice-title" class="text-section mt-3 max-w-[16em] font-extrabold text-navy-900">
       {aboutPractice.title}
@@ -16,16 +17,16 @@ import Container from "../../layout/Container.astro";
       {
         aboutPractice.items.map((item) => (
           <li class="rounded-card bg-white p-5 shadow-card sm:p-6">
-            <Icon name={item.icon} size={22} class="text-action" />
-            <h3 class="mt-4 text-[15px] font-extrabold tracking-tight text-navy-900">{item.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+            <Icon name={item.icon} size={35} class="text-action" />
+            <h3 class="mt-4 parah-bold-text font-extrabold tracking-tight text-navy-900">{item.title}</h3>
+            <p class="mt-2 parah-text text-muted" >{item.body}</p>
           </li>
         ))
       }
     </ul>
   </Container>
 </section>
-
+</div>
 <section class="bg-canvas py-14 lg:py-16" aria-labelledby="about-close-title">
   <Container class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
     <h2 id="about-close-title" class="max-w-[12em] text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-navy-900">

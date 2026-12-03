@@ -3,13 +3,14 @@ import { aboutChannels } from "../../../data/about";
 import Container from "../../layout/Container.astro";
 ---
 
-<section class="bg-canvas py-16 lg:py-24" aria-labelledby="channels-title">
-  <Container class="lg:px-10 lg:py-16 2xl:px-20 4K:py-24">
-    <p class="text-eyebrow font-bold uppercase text-action">{aboutChannels.eyebrow}</p>
+<div class="pt-20 pb-4 lg:pt-20 lg:pb-8 4k:pt-24 4k:pb-8 bg-white">
+<section class="bg-canvas py-12 lg:py-18" aria-labelledby="channels-title">
+  <Container class="">
+    <p class="section-eyebrow font-bold uppercase text-action">{aboutChannels.eyebrow}</p>
     <h2 id="channels-title" class="text-section mt-3 max-w-[14em] font-extrabold text-navy-900 sm:max-w-[18em]">
       {aboutChannels.title}
     </h2>
-    <p class="mt-4 text-base text-muted">{aboutChannels.body}</p>
+    <p class="mt-4 parah-text text-muted">{aboutChannels.body}</p>
     <ul class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
       {
         aboutChannels.items.map((item) => {
@@ -23,8 +24,8 @@ import Container from "../../layout/Container.astro";
               >
                 {item.initials}
               </span>
-              <p class="mt-4 text-[15px] font-extrabold text-navy-900">{item.name}</p>
-              <p class="mt-1 text-xs break-words text-faint sm:text-sm">{item.detail}</p>
+              <p class="mt-4 parah-bold-text font-extrabold text-navy-900">{item.name}</p>
+              <p class="mt-1 parah-text break-words text-faint">{item.detail}</p>
             </>
           );
           return (
@@ -50,3 +51,4 @@ import Container from "../../layout/Container.astro";
     </ul>
   </Container>
 </section>
+</div>
